@@ -27,30 +27,30 @@
     "ci:quick": "npm run typecheck && npm run lint && npm test"
   },
   "dependencies": {
-    "@lancedb/lancedb": "^0.27.1",
-    "@sinclair/typebox": "^0.34.0",
-    "apache-arrow": "^18.0.0",
-    "chokidar": "^4.0.0",
-    "mammoth": "^1.8.0",
-    "minimatch": "^10.2.4",
-    "pdf-parse": "^1.1.1"
+    "@lancedb/lancedb": "^0.42.1",
+    "@sinclair/typebox": "^0.34.52",
+    "apache-arrow": "^21.2.0",
+    "chokidar": "^6.0.1",
+    "mammoth": "^1.13.1",
+    "minimatch": "^11.0.13",
+    "pdf-parse": "^2.4.5"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@types/node": "^22.0.0",
+    "@types/node": "^26.6.12",
     "@types/pdf-parse": "^1.1.4",
-    "@vitest/coverage-v8": "^4.1.12",
+    "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^10.1.0",
     "eslint-plugin-import-x": "^4.16.2",
     "eslint-plugin-sonarjs": "^4.0.2",
     "eslint-plugin-unused-imports": "^4.4.1",
-    "knip": "^6.0.5",
+    "knip": "^6.56.0",
     "openclaw": "2026.12.15",
-    "prettier": "^3.8.1",
-    "tsx": "^4.7.2",
-    "typescript": "^5.7.0",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
     "typescript-eslint": "^8.57.2",
-    "vitest": "^4.1.12"
+    "vitest": "^5.1.2"
   },
   "peerDependencies": {
     "openclaw": "*"
