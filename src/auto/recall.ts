@@ -295,6 +295,16 @@ export function createAutoRecallHandler(deps: AutoRecallDeps) {
     // not a ceiling artifact from Math.min(1.0) clamping.
     normalizeScores(deduped);
 
+    // Re-sort by score descending BEFORE the reranker. The merged candidate list
+    // is built pool-by-pool (agent_memory first, then mistakes/shared pools) and
+    // source weighting + temporal decay mutate scores in place, so array order no
+    // longer reflects rank. The reranker's contract requires score-descending
+    // input: computeRerankerGate() reads the first 5 positions as the top
+    // candidates, and blendByRank() uses array position as the vector rank for
+    // RRF fusion. Without this sort, a boosted chunk with the highest score can
+    // sit last and be misranked by both the gate and RRF.
+    deduped.sort((a, b) => b.score - a.score);
+
     // Cross-encoder rerank — the reranker is the most accurate relevance signal.
     // Give it a large candidate set so it can identify the best documents.
     // Then MMR trims the reranked output for diversity.
