@@ -31,8 +31,8 @@
     "@sinclair/typebox": "^0.34.0",
     "apache-arrow": "^18.0.0",
     "chokidar": "^4.0.0",
-    "mammoth": "^1.8.0",
-    "minimatch": "^11.0.19",
+    "mammoth": "^1.12.3",
+    "minimatch": "^11.0.25",
     "pdf-parse": "^1.1.1"
   },
   "devDependencies": {
